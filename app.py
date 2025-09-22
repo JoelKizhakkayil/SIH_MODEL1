@@ -18,7 +18,6 @@ def home():
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        # Get inputs
         N = float(request.form['N'])
         P = float(request.form['P'])
         K = float(request.form['K'])
@@ -27,17 +26,16 @@ def predict():
         ph = float(request.form['ph'])
         rainfall = float(request.form['rainfall'])
 
-        # Convert into dataframe
         features = pd.DataFrame([[N, P, K, temperature, humidity, ph, rainfall]],
                                 columns=['N','P','K','temperature','humidity','ph','rainfall'])
 
-        # Scale inputs
+        
         transformed = scaler.transform(features)
 
-        # Predict (model returns an integer)
+        # Predict => array 1st value needed so :
         prediction = int(model.predict(transformed)[0])
 
-        # Mapping dictionary
+    
         crop_dict = {
             1: "Rice", 2: "Maize", 3: "Jute", 4: "Cotton", 5: "Coconut",
             6: "Papaya", 7: "Orange", 8: "Apple", 9: "Muskmelon", 10: "Watermelon",
