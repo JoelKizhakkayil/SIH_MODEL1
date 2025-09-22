@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 30px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 0px 10px #ccc; }
+        h2 { text-align: center; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px; width: 100%; background: green; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: darkgreen; }
+        .result { margin-top: 20px; font-size: 18px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Crop Recommendation System</h2>
+        <form action="/predict" method="post">
+            <label>Nitrogen (N):</label>
+            <input type="number" step="any" name="N" required>
+
+            <label>Phosphorus (P):</label>
+            <input type="number" step="any" name="P" required>
+
+            <label>Potassium (K):</label>
+            <input type="number" step="any" name="K" required>
+
+            <label>Temperature (°C):</label>
+            <input type="number" step="any" name="temperature" required>
+
+            <label>Humidity (%):</label>
+            <input type="number" step="any" name="humidity" required>
+
+            <label>pH:</label>
+            <input type="number" step="any" name="ph" required>
+
+            <label>Rainfall (mm):</label>
+            <input type="number" step="any" name="rainfall" required>
+
+            <button type="submit">Predict Crop</button>
+        </form>
+
+        <div class="result">
+            <p>{{ prediction_text }}</p>
+        </div>
+    </div>
+</body>
+</html>
